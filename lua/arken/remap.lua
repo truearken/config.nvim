@@ -22,11 +22,11 @@ vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 -- ctrl+v pastes from my system clipboard
 vim.keymap.set({ "n", "v" }, "<C-b>", "<C-v>")
 
--- tmux conf
-vim.keymap.set("n", "<C-h>", ":wincmd h<CR>")
-vim.keymap.set("n", "<C-j>", ":wincmd j<CR>")
-vim.keymap.set("n", "<C-l>", ":wincmd l<CR>")
-vim.keymap.set("n", "<C-k>", ":wincmd k<CR>")
+-- tmux conf (defined in tmux-nav.lua)
+-- vim.keymap.set("n", "<C-h>", ":wincmd h<CR>")
+-- vim.keymap.set("n", "<C-j>", ":wincmd j<CR>")
+-- vim.keymap.set("n", "<C-l>", ":wincmd l<CR>")
+-- vim.keymap.set("n", "<C-k>", ":wincmd k<CR>")
 
 -- some go keybinds
 vim.keymap.set("n", "<leader>ee", "oif err != nil {<CR>}<Esc>Oreturn err<Esc>") -- i stole this from prime

@@ -5,14 +5,7 @@ return {
 		"nvim-lua/plenary.nvim",
 		"antoinemadec/FixCursorHold.nvim",
 		-- adapaters
-		-- "nvim-neotest/neotest-go",
-		{
-			"nvim-treesitter/nvim-treesitter", -- Optional, but recommended
-			branch = "main", -- NOTE; not the master branch!
-			build = function()
-				vim.cmd(":TSUpdate go")
-			end,
-		},
+		"nvim-treesitter/nvim-treesitter", -- Optional, but recommended
 		{
 			"fredrikaverpil/neotest-golang",
 			version = "*", -- Optional, but recommended; track releases
@@ -47,7 +40,7 @@ return {
 		neotest.setup({
 			adapters = {
 				require("neotest-golang")({
-					go_test_args = go_test_args(),
+					go_test_args = go_test_args,
 				}),
 			},
 		})

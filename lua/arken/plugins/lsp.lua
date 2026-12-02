@@ -31,13 +31,33 @@ return {
 			ensure_installed = {
 				"stylua",
 				"goimports",
+				"prettier",
 			},
 		})
 
 		require("java").setup()
 		vim.lsp.enable("jdtls")
 
-		local lspconfig = require("lspconfig")
+		vim.lsp.config("*", { capabilities = capabilities })
+		vim.lsp.config("lua_ls", {
+			settings = {
+				Lua = {
+					runtime = { version = "Lua 5.1" },
+					diagnostics = {
+						globals = { "bit", "vim", "it", "describe", "before_each", "after_each" },
+					},
+				},
+			},
+		})
+		vim.lsp.config("yamlls", {
+			settings = {
+				yaml = {
+					schemas = {
+						kubernetes = "*.yaml",
+					},
+				},
+			},
+		})
 		require("mason-lspconfig").setup({
 			ensure_installed = {
 				"lua_ls",
@@ -45,39 +65,6 @@ return {
 				"ts_ls",
 				"lemminx",
 				"yamlls",
-			},
-			handlers = {
-				function(server_name) -- default handler (optional)
-					lspconfig[server_name].setup({
-						capabilities = capabilities,
-					})
-				end,
-
-				["lua_ls"] = function()
-					lspconfig.lua_ls.setup({
-						capabilities = capabilities,
-						settings = {
-							Lua = {
-								runtime = { version = "Lua 5.1" },
-								diagnostics = {
-									globals = { "bit", "vim", "it", "describe", "before_each", "after_each" },
-								},
-							},
-						},
-					})
-				end,
-
-				["yamlls"] = function()
-					lspconfig.yamlls.setup({
-						settings = {
-							yaml = {
-								schemas = {
-									kubernetes = "*.yaml",
-								},
-							},
-						},
-					})
-				end,
 			},
 		})
 
@@ -123,20 +110,8 @@ return {
 				}
 			end,
 		})
-		vim.keymap.set("n", "<leader>f", function()
+		vim.keymap.set("n", "<leader>cf", function()
 			require("conform").format({ async = true, lsp_format = "fallback" })
 		end)
-
-		vim.diagnostic.config({
-			-- update_in_insert = true,
-			float = {
-				focusable = false,
-				style = "minimal",
-				border = "rounded",
-				source = "always",
-				header = "",
-				prefix = "",
-			},
-		})
 	end,
 }

@@ -19,7 +19,7 @@ return {
 			}
 
 			local group = vim.api.nvim_create_augroup("TrueArkenTreesitter", { clear = true })
-			vim.api.nvim_create_autocmd({ "BufEnter", "FileType" }, {
+			vim.api.nvim_create_autocmd("FileType", {
 				group = group,
 				callback = function()
 					if vim.bo.buftype ~= "" then
@@ -48,10 +48,6 @@ return {
 				select = {
 					enable = true,
 					lookahead = true,
-					keymaps = {
-						["af"] = "@function.outer",
-						["if"] = "@function.inner",
-					},
 				},
 			})
 		end,
