@@ -1,4 +1,4 @@
-vim.opt.nu = true
+vim.o.nu = true
 vim.opt.relativenumber = true
 vim.opt.winborder = "rounded"
 
