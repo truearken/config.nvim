@@ -1,16 +1,12 @@
 return {
-	"ellisonleao/gruvbox.nvim",
+	"sainnhe/gruvbox-material",
+	lazy = false,
 	priority = 1000,
 	config = function()
-		require("gruvbox").setup({
-			italic = {
-				strings = false,
-				emphasis = false,
-				comments = false,
-				folds = false,
-			},
-			transparent_mode = false,
-		})
-		vim.cmd.colorscheme("gruvbox")
+		-- Optionally configure and load the colorscheme
+		-- directly inside the plugin declaration.
+		vim.g.gruvbox_material_enable_italic = true
+		vim.g.gruvbox_material_transparent_background = true
+		vim.cmd.colorscheme("gruvbox-material")
 	end,
 }
