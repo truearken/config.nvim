@@ -25,9 +25,9 @@ autocmd("LspAttach", {
 		end
 
 		local builtin = require("telescope.builtin")
-		map("<leader>ds", builtin.lsp_document_symbols)
+		map("grr", builtin.lsp_references)
+		map("gO", builtin.lsp_document_symbols)
 		map("<leader>ws", builtin.lsp_dynamic_workspace_symbols)
-		map("<C-k>", vim.lsp.buf.signature_help, { "i" })
 	end,
 })
 
