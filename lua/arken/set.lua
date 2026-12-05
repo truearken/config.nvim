@@ -34,6 +34,10 @@ vim.o.splitbelow = true
 vim.o.colorcolumn = "100"
 vim.o.updatetime = 50
 
+vim.g.netrw_browse_split = 0
+vim.g.netrw_winsize = 25
+vim.g.netrw_hide = 0
+
 vim.diagnostic.config({
 	virtual_text = true,
 	float = {
