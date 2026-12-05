@@ -17,4 +17,8 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 	spec = "arken.plugins",
 	checker = { enabled = false },
+	change_detection = {
+		enabled = false,
+		notify = false,
+	},
 })
